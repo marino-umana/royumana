@@ -1673,3 +1673,87 @@ input, select, textarea {
 		body.is-preload #footer {
 			opacity: 0;
 		}
+		
+		
+		/* Forzar que se vean los checkboxes dentro de .checks */
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  line-height: 1.2;
+}
+
+.checks input[type="checkbox"] {
+  /* Revierte resets agresivos de la plantilla */
+  appearance: auto !important;
+  -webkit-appearance: checkbox !important;
+  -moz-appearance: checkbox !important;
+  display: inline-block !important;
+  position: static !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  filter: none !important;
+
+  /* Tamaño y espaciado agradables */
+  width: 16px;
+  height: 16px;
+  margin: 0 .25rem 0 0;
+
+  /* Color del check (navegadores que soportan) */
+  accent-color: #ff4b8b;
+}
+
+/* Grid bonito para la lista */
+.checks {
+  display: grid;
+  gap: .5rem;
+}
+
+/* ---- Fix de inputs/select de la calculadora ---- */
+.calc-grid input[type="text"],
+.calc-grid select {
+  color: #111 !important;            /* texto visible fuera de foco */
+  background: #fff !important;       /* fondo claro por defecto */
+  border: 1px solid #ddd;
+  caret-color: #111;
+}
+
+/* Placeholder legible */
+.calc-grid input[type="text"]::placeholder {
+  color: #888; opacity: 1;           /* algunos resets ponen opacity baja */
+}
+
+/* Estado foco (respetando tu look oscuro en foco si te gusta) */
+.calc-grid input[type="text"]:focus,
+.calc-grid select:focus {
+  background: #111 !important;
+  color: #fff !important;
+  outline: 2px solid #ff4b8b;        /* borde de enfoque accesible */
+  outline-offset: 1px;
+}
+
+/* Asegurar color en <option> (algunas plantillas lo heredan blanco) */
+.calc-grid select option {
+  color: #111;                        /* texto de opciones del dropdown */
+  background: #fff;
+}
+
+/* Safari/Chrome autofill: fuerza color del texto y evita tintes raros */
+.calc-grid input[type="text"]:-webkit-autofill,
+.calc-grid input[type="text"]:-webkit-autofill:hover,
+.calc-grid input[type="text"]:-webkit-autofill:focus {
+  -webkit-text-fill-color: #111 !important;
+  transition: background-color 9999s ease-out 0s, color 0s;
+}
+
+/* Por si la plantilla oculta inputs en móviles */
+.calc-grid input[type="text"],
+.calc-grid select {
+  display: inline-block !important;
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-appearance: auto !important;
+  -moz-appearance: auto !important;
+  appearance: auto !important;
+}

@@ -7,9 +7,9 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>Roy Umaña Pérez | Abogado & Notario</title>
+    <title>Roy Umaña Pérez | Abogado & Notario Público</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <meta name="description" content="Firma legal en Santa Ana / Escazú. Derecho penal, familia, migratorio, laboral, notarial y registral, cobro judicial. Abogado y notario: Roy Umaña Pérez." />
+    <meta name="description" content="Firma legal en Santa Ana / Escazú. Derecho penal, familia, migratorio, laboral, notarial y registral, cobro judicial. Abogado y Notario Público: Roy Umaña Pérez." />
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
     <!-- Font Awesome para íconos -->
@@ -64,7 +64,7 @@
         <div class="content">
           <div class="inner">
             <h1>ROY UMAÑA PÉREZ</h1>
-            <h2>Abogado & Notario</h2>
+            <h2>Abogado & Notario Público</h2>
             <p>San José, Costa Rica · Santa Ana / Escazú</p>
             <p>Somos la solución a sus necesidades legales.</p>
             <a href="#contacto" class="btn-primary">Contáctenos</a>
@@ -75,8 +75,10 @@
             <li><a href="#Acerca">Quiénes somos</a></li>
             <li><a href="#Servicios">Áreas de práctica</a></li>
             <li><a href="#Testimonios">Misión & Visión</a></li>
+						<li><a href="#Calculadora">Calculadora</a></li>
             <li><a href="#contacto">Contacto</a></li>
-            <li><a href="#documentos">Documentos</a></li>
+            <!-- <li><a href="#documentos">Documentos</a></li>-->
+
           </ul>
         </nav>
       </header>
@@ -161,15 +163,15 @@
           </div>
 
           <p style="text-align:center; margin-top:1rem;">
-            Abogado y Notario: <strong>Roy Umaña Pérez</strong>. Especialista en <strong>Derecho Penal</strong>.
+            Abogado y Notario Público: <strong>Roy Umaña Pérez</strong>. Especialista en <strong>Derecho Penal</strong>.
           </p>
         </article>
 
         <!-- Misión & Visión -->
         <article id="Testimonios">
           <h2 class="major">Misión & Visión</h2>
-          <p><strong>Misión:</strong> brindar soluciones jurídicas integrales, oportunas y transparentes, velando siempre por los mejores intereses de nuestros clientes. <!-- (Basado en borrador de misión del adjunto) --></p>
-          <p><strong>Visión:</strong> consolidarnos como una firma de referencia en Costa Rica por nuestra excelencia profesional, trato cercano y resultados. <!-- (Basado en borrador de visión del adjunto) --></p>
+          <p><strong>Misión:</strong> Brindar soluciones jurídicas integrales, oportunas y transparentes, velando siempre por los mejores intereses de nuestros clientes. <!-- (Basado en borrador de misión del adjunto) --></p>
+          <p><strong>Visión:</strong> Consolidarnos como una firma de referencia en Costa Rica por nuestra excelencia profesional, trato cercano y resultados. <!-- (Basado en borrador de visión del adjunto) --></p>
         </article>
 
         <!-- Contacto -->
@@ -179,11 +181,11 @@
 
           <div style="display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin:24px 0;">
             <!-- WhatsApp / Tel -->
-            <a href="https://wa.me/50660590320" target="_blank" class="contact-card">
+            <a href="https://wa.me/50664733446" target="_blank" class="contact-card">
               <i class="fa-brands fa-whatsapp"></i>
               <div>
                 <div style="font-weight:700; color:#111;">Teléfono / WhatsApp</div>
-                <div style="color:#111;">+506 6059 0320</div>
+                <div style="color:#111;">+506 6473 3446</div>
               </div>
             </a>
           </div>
@@ -206,6 +208,227 @@
             <!-- <li><a href="docs/poder_especial.pdf" target="_blank" class="button primary icon solid fa-file-pdf">Poder especial (PDF)</a></li> -->
           </ul>
         </article>
+
+
+
+
+
+
+
+<!-- === NUEVA SECCIÓN: pégala dentro de <div id="main"> === -->
+<article id="Calculadora">
+  <h2 class="major">Calculadora de Traspasos</h2>
+  <p>Ingrese el <strong>valor fiscal</strong> ó el <strong>precio de venta</strong>. La base imponible será el mayor de ambos. Los montos son <em>estimados</em> y pueden variar por normativa o caso particular.</p>
+
+  <!-- Controles -->
+  <div class="calc-grid">
+    <div>
+      <label for="calcTipo">Tipo de traspaso</label>
+      <select id="calcTipo">
+        <option value="mueble">Bien mueble (Vehículo)</option>
+        <option value="inmueble">Bien inmueble (Propiedad)</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="valorFiscal">Valor fiscal (₡)</label>
+      <input id="valorFiscal" type="text" inputmode="numeric" placeholder="₡ 0" />
+    </div>
+
+
+    <div class="full">
+      <button class="btn-primary" id="btnCalcular">Calcular</button>
+      <button class="btn-primary" id="btnLimpiar" type="button">Limpiar</button>
+    </div>
+  </div>
+
+  <!-- Resultado -->
+  <div id="calcResultado" class="calc-card" hidden>
+    <h3>Detalle de cálculo</h3>
+    <table class="calc-table" aria-describedby="calcNotas">
+      <thead>
+        <tr><th>Concepto</th><th class="num">Monto</th></tr>
+      </thead>
+      <tbody id="calcDetalle"></tbody>
+      <tfoot>
+        <tr class="total"><td>Total estimado</td><td class="num" id="calcTotal">₡ 0</td></tr>
+      </tfoot>
+    </table>
+    <p id="calcNotas" class="muted">* Cálculo informativo. La base imponible es el mayor entre valor fiscal y precio de venta. Las cifras pueden variar por actualizaciones legales, exoneraciones o partidas específicas.</p>
+  </div>
+</article>
+
+<!-- === ESTILOS mínimos (puedes moverlos al <style> del <head>) === -->
+<style>
+  .calc-grid {display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+  .calc-grid label{display:block;font-weight:600;margin-bottom:.35rem}
+  .calc-grid input, .calc-grid select{width:100%;padding:.6rem .7rem;border-radius:.6rem;border:1px solid #ddd;background:#fff}
+  .calc-grid .checks{display:grid;gap:.5rem;align-content:start}
+  .calc-grid .muted{opacity:.7;font-weight:400}
+  .calc-grid .full{grid-column:1 / -1;display:flex;gap:.6rem}
+  .btn-secondary{display:inline-block;padding:12px 20px;border-radius:28px;background:#eee;color:#111;font-weight:700;text-decoration:none;border:0}
+  .calc-card{margin-top:1.2rem;padding:1rem;border-radius:1rem;background:rgba(0,0,0,.05)}
+  .calc-table{width:100%;border-collapse:collapse}
+  .calc-table th,.calc-table td{padding:.55rem .6rem;border-bottom:1px dashed #ccc}
+  .calc-table .num{text-align:right}
+  .calc-table tfoot .total td{font-weight:800;border-top:2px solid #111;border-bottom:0}
+</style>
+
+<!-- === JS: pégalo ANTES de </body>, después de tus otros scripts === -->
+<script>
+(function(){
+  const fmt = new Intl.NumberFormat('es-CR', { style: 'currency', currency: 'CRC', maximumFractionDigits: 0 });
+  const $ = sel => document.querySelector(sel);
+
+  // Helpers dinero
+  const val = (sel) => {
+    const el = $(sel);
+    if (!el) return 0;
+    return parseInt(String(el.value).replace(/[^\d]/g,'')) || 0;
+  };
+  const setVal = (sel, n) => {
+    const el = $(sel);
+    if (!el) return;
+    el.value = n ? fmt.format(n) : '';
+  };
+  const moneyInput = (el) => {
+    if (!el) return; // <- evita crashear si el elemento no existe
+    el.addEventListener('input', () => setVal('#'+el.id, val('#'+el.id)));
+  };
+
+  // Solo existe valorFiscal ahora
+  moneyInput($('#valorFiscal'));
+
+  // Botón limpiar
+  $('#btnLimpiar').addEventListener('click', () => {
+    setVal('#valorFiscal', 0);
+    $('#calcResultado').hidden = true;
+  });
+
+  // --- Parámetros (ajustables) ---
+  const IVA = 0.13;                         // IVA sobre honorarios
+  const TIMBRE_FISCAL_PORMIL = 4/1000;      // 4 x 1000
+  const TIMBRE_FISCAL_MIN = 20;             // mínimo
+  const ARCHIVO_NAL = 20;                   // Archivo Nacional
+  const DERECHOS_REG_PORMIL_TRASPASO = 5/1000; // 5 x 1000
+  const DERECHOS_REG_MIN = 2000;
+
+  // Timbre Colegio de Abogados (por cuantía)
+  function timbreColegio(base){
+    if (base <= 250_000) return 0;
+    if (base <= 1_000_000) return 1_000;
+    if (base <= 5_000_000) return 2_000;
+    if (base <= 25_000_000) return 5_000;
+    if (base <= 50_000_000) return 10_000;
+    if (base <= 100_000_000) return 15_000;
+    if (base <= 500_000_000) return 25_000;
+    return 50_000;
+  }
+
+  // Honorarios notariales (progresivo) con mínimo ¢60.500
+  function honorariosNotariales(base){
+    const minHon = 60_500;
+    let total = 0;
+    const t1 = Math.min(base, 11_000_000);                 total += t1 * 0.02;
+    if (base > 11_000_000){
+      const t2 = Math.min(base, 16_500_000) - 11_000_000;  total += t2 * 0.015;
+    }
+    if (base > 16_500_000){
+      const t3 = Math.min(base, 33_000_000) - 16_500_000;  total += t3 * 0.0125;
+    }
+    if (base > 33_000_000){
+      const t4 = base - 33_000_000;                        total += t4 * 0.01;
+    }
+    return Math.max(minHon, Math.round(total));
+  }
+
+  // Impuesto de traspaso
+  function impuestoTraspaso(tipo, base){
+    if (tipo === 'inmueble') return base * 0.015; // 1.5%
+    return base * 0.025; // mueble/vehículo 2.5%
+  }
+
+  // Base imponible: solo valor fiscal
+  function baseImponible(){
+    return val('#valorFiscal');
+  }
+
+  // Fila de detalle
+  function row(label, amount, id){
+    const tr = document.createElement('tr');
+    const td1 = document.createElement('td'); td1.textContent = label;
+    const td2 = document.createElement('td'); td2.className='num'; td2.textContent = fmt.format(Math.round(amount));
+    if (id) tr.id=id;
+    tr.append(td1, td2);
+    return tr;
+  }
+
+  // Calcular
+  $('#btnCalcular').addEventListener('click', () => {
+    const tipo = $('#calcTipo').value;
+
+    // Flags: siempre incluidos
+    const incTF  = true; // Timbre Fiscal
+    const incTC  = true; // Timbre Colegio
+    const incAR  = true; // Archivo Nacional
+    const incDR  = true; // Derechos Registro
+    const incIVA = true; // IVA
+
+    const base = baseImponible();
+    if (!base){ alert('Ingrese al menos el valor fiscal.'); return; }
+
+    const detalle = $('#calcDetalle');
+    detalle.innerHTML = '';
+
+    detalle.append(row('Base imponible (valor fiscal)', base, 'rowBase'));
+
+    const impTrasp = impuestoTraspaso(tipo, base);
+    detalle.append(row('Impuesto de traspaso', impTrasp, 'rowImp'));
+
+    let subtotal = impTrasp;
+
+    if (incDR){
+      const der = Math.max(DERECHOS_REG_PORMIL_TRASPASO * base, DERECHOS_REG_MIN);
+      subtotal += der;
+      detalle.append(row('Derechos Registro (5×1000, mín ¢2.000)', der, 'rowDer'));
+    }
+
+    if (incTC){
+      const tc = timbreColegio(base);
+      subtotal += tc;
+      detalle.append(row('Timbre Colegio de Abogados', tc, 'rowTC'));
+    }
+
+    if (incTF){
+      const tf = Math.max(TIMBRE_FISCAL_PORMIL * base, TIMBRE_FISCAL_MIN);
+      subtotal += tf;
+      detalle.append(row('Timbre Fiscal (4×1000, mín ¢20)', tf, 'rowTF'));
+    }
+
+    if (incAR){
+      subtotal += ARCHIVO_NAL;
+      detalle.append(row('Timbre Archivo Nacional', ARCHIVO_NAL, 'rowTA'));
+    }
+
+    // Honorarios 100% (sin select)
+    const honor = honorariosNotariales(base);
+    detalle.append(row('Honorarios notariales estimados', honor, 'rowHon'));
+
+    if (incIVA){
+      const iva = honor * IVA;
+      subtotal += iva;
+      detalle.append(row('IVA (13% sobre honorarios)', iva, 'rowIVA'));
+    }
+
+    const total = subtotal + honor;
+    $('#calcTotal').textContent = fmt.format(Math.round(total));
+    $('#calcResultado').hidden = false;
+  });
+})();
+</script>
+
+
+
 
       </div>
 
